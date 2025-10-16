@@ -25,10 +25,12 @@ export default function PokemonList() {
         list.map(async (p) => {
 
           const detail = await getPokemonDetail(p.name)
+          const species = await getPokemonSpecies(detail.id);
+          const koreanName = species.names.find((n) => n.language.name === "ko")?.name;
 
           return {
             id: detail.id,
-            name: p.name,
+            name: koreanName || detail.name,
             image: detail.sprites.other["official-artwork"].front_default,
           }
         })
